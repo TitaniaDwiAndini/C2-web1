@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Javascript</title>
+</head>
+<body>
+    <h1 id="judul">Judul Awal</h1>
+    <button id="ubah" type="button">Ubah Judul</button>
+    <p id="info">Tombol belum di klik</p>
+
+    <script>
+        judul = document.getElementById("judul");
+        tombol=document.getElementById("ubah");
+        info = document.getElementById("info");
+
+        tombol.addEventListener("click",
+            function(){
+                judul.textContent="Judul Baru";
+                info.textContent="Judul tab : "+document.title;
+                console.log(window.location.protocol);
+            }
+        );
+    </script>
+</body>
+</html>
