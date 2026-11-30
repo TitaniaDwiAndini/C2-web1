@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Geolokasi Browser</title>
+</head>
+<body onload="initLocation()">
+  <h1>Geolokasi Browser</h1>
+  <pre id="message">Mencari lokasi...</pre>
+
+  <script>
+    var messageDiv = document.getElementById("message");
+
+    function initLocation() {
+      var geolocation = navigator.geolocation;
+
+      if (geolocation) {
+        geolocation.getCurrentPosition(successCallback, errorCallback);
+      } else {
+        messageDiv.textContent = "Browser tidak mendukung geolokasi.";
+      }
+    }
+
+    function successCallback(location) {
+      messageDiv.textContent = "Latitude: " + location.coords.latitude +
+        "\nLongitude: " + location.coords.longitude;
+    }
+
+    function errorCallback() {
+      messageDiv.textContent = "Lokasi tidak dapat diperoleh.";
+    }
+  </script>
+</body>
+</html>

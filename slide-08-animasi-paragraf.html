@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Animasi Paragraf dengan JavaScript</title>
+</head>
+<body onload="init()">
+  <h1>Animasi dengan JS</h1>
+  <p id="original">ini tulisan jalan-jalan hlo....</p>
+
+  <script>
+    var paragraph;
+    var current;
+
+    function move_paragraph() {
+      paragraph.style.left = current + "px";
+      current += 1;
+
+      if (current > 300) {
+        current = 0;
+      }
+
+      var rate = 18;
+      setTimeout(move_paragraph, rate);
+    }
+
+    function init() {
+      paragraph = document.getElementById("original");
+      paragraph.style.position = "absolute";
+      current = 0;
+      move_paragraph();
+    }
+  </script>
+</body>
+</html>

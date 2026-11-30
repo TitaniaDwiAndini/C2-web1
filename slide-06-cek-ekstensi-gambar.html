@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Pemeriksaan Ekstensi File Gambar</title>
+</head>
+<body>
+  <h1>Pemeriksaan Ekstensi File Gambar</h1>
+  <label for="fileGambar">Pilih file</label>
+  <input id="fileGambar" type="file" onchange="handle_file_selection(this)">
+
+  <script>
+    function acknowledge(file_handle) {
+      alert("File " + file_handle.name +
+        " memiliki ekstensi yang diterima. Ukuran: " +
+        file_handle.size + " byte.");
+    }
+
+    function complain(fname) {
+      alert("Ekstensi file " + fname + " tidak diterima.");
+    }
+
+    function handle_file_selection(item) {
+      var file = item.files[0];
+      if (!file) {
+        return;
+      }
+
+      var fname = file.name;
+      var last_index = fname.lastIndexOf(".");
+      if (last_index === -1) {
+        complain(fname);
+        return;
+      }
+
+      var ext = fname.slice(last_index + 1).toLowerCase();
+      if (ext === "gif" || ext === "jpg" || ext === "png" || ext === "tif") {
+        acknowledge(file);
+      } else {
+        complain(fname);
+      }
+    }
+  </script>
+</body>
+</html>
